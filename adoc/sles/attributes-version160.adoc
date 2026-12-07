@@ -5,7 +5,7 @@
 :next-version: 16.1
 :kernel-version: 6.12
 :idprefix: v160_
-:doc-url: https://documentation.suse.com/sles/16-GA
+:doc-url: https://documentation.suse.com/sles/16.0/
 
 :power-productname: {productname} on POWER
 :z-productname: {productname} for {ibmz} and LinuxONE
