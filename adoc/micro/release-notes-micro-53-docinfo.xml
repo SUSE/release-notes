@@ -1,12 +1,98 @@
-  <dm:docmanager xmlns:dm="urn:x-suse:ns:docmanager">
-   <dm:bugtracker>
-    <dm:url>https://bugzilla.suse.com/enter_bug.cgi</dm:url>
-    <dm:component>Release Notes</dm:component>
-    <dm:product>SUSE Linux Enterprise Micro</dm:product>
-    <dm:assignee>lukas.kucharczyk@suse.com</dm:assignee>
-   </dm:bugtracker>
-  </dm:docmanager>
-  <releaseinfo>@VERSION@</releaseinfo>
-  <productname>{productname}</productname>
-  <productnumber>{this-version}</productnumber>
-  <date><?dbtimestamp format="Y-m-d"?></date>
+<dm:docmanager xmlns:dm="urn:x-suse:ns:docmanager">
+ <dm:bugtracker>
+   <dm:url>https://bugzilla.suse.com/enter_bug.cgi</dm:url>
+   <dm:component>Release Notes</dm:component>
+   <dm:product>{productname} {this-version}</dm:product>
+   <dm:assignee>{maintainer}</dm:assignee>
+ </dm:bugtracker>
+</dm:docmanager>
+<productname>{productname}</productname>
+<productnumber>{this-version}</productnumber>
+<date>{revdate}</date>
+<revhistory xmlns:xlink="http://www.w3.org/1999/xlink">
+  <revision>
+    <date>2026-08-25</date>
+    <revdescription>
+     <itemizedlist>
+      <listitem>
+       <para>Added section <link xlink:href="index.html#jsc-PED-2918">Hyper-V packages are available for aarch64 architecture</link> (jsc#PED-2918)</para>
+      </listitem>
+     </itemizedlist>
+    </revdescription>
+  </revision>
+  <revision>
+    <date>2022-11-07</date>
+    <revdescription>
+     <itemizedlist>
+      <listitem>
+       <para>Changed how SUSEConnect handles licenses (jsc#CSD-100)</para>
+      </listitem>
+     </itemizedlist>
+    </revdescription>
+  </revision>
+  <revision>
+    <date>2022-10-12</date>
+    <revdescription>
+     <itemizedlist>
+      <listitem>
+       <para>Changed the documentation links to point to the 5.3 documentation</para>
+      </listitem>
+     </itemizedlist>
+    </revdescription>
+  </revision>
+  <revision>
+    <date>2022-09-23</date>
+    <revdescription>
+     <itemizedlist>
+      <listitem>
+       <para>Added note about hardware certifications</para>
+      </listitem>
+     </itemizedlist>
+    </revdescription>
+  </revision>
+  <revision>
+    <date>2022-09-12</date>
+    <revdescription>
+     <itemizedlist>
+      <listitem>
+       <para>Updated note about Cockpit</para>
+      </listitem>
+      <listitem>
+       <para>Updated note about user space live patching</para>
+      </listitem>
+     </itemizedlist>
+    </revdescription>
+  </revision>
+  <revision>
+    <date>2022-08-02</date>
+    <revdescription>
+     <itemizedlist>
+      <listitem>
+       <para>Changed the default network management stack to NetworkManager</para>
+      </listitem>
+      <listitem>
+       <para>Added note that raw images do not include all Cockpit modules</para>
+      </listitem>
+      <listitem>
+       <para>Added note that SELinux is enabled in permissive mode by default</para>
+      </listitem>
+      <listitem>
+       <para>Added note about user space live patching as a technology preview</para>
+      </listitem>
+      <listitem>
+       <para>Renamed <literal>microos_sssd_ldap</literal> to <literal>microos-sssd_ldap</literal></para>
+      </listitem>
+     </itemizedlist>
+    </revdescription>
+  </revision>
+  <revision>
+    <date>2022-06-08</date>
+    <revdescription>
+     <itemizedlist>
+      <listitem>
+       <para>Initial version of the release notes for 5.3</para>
+      </listitem>
+     </itemizedlist>
+    </revdescription>
+  </revision>
+</revhistory>
