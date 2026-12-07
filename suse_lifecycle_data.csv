@@ -53,6 +53,8 @@ SUSE Storage,1.4,30 Dec 2022,,13 Mar 2024
 SUSE Storage,1.3,15 Jun 2022,,11 Aug 2023
 SUSE Storage,1.2,01 Sep 2021,,17 Dec 2022
 SUSE Storage,1.1,08 Dec 2020,,07 Jul 2022
+SUSE Security,5.7.x,"November 20, 2026",,"May 20, 2028"
+SUSE Security,5.6.x,"July 15, 2026",,"January 15, 2028"
 SUSE Security,5.5.x,"March 19, 2026",,"September 19, 2027"
 SUSE Security,5.4.x,"September 18, 2024",,"October 31, 2026"
 SUSE Security,5.3.x,"February 1, 2024",,"February 1, 2026"
@@ -155,7 +157,7 @@ SUSE Linux Enterprise High Availability Extension 15,SUSE Linux Enterprise High 
 SUSE Linux Enterprise High Availability Extension 15,SUSE Linux Enterprise High Availability Extension 15 SP6,26 June 2024,31 Dec 2025,31 Dec 2028
 SUSE Linux Enterprise High Availability Extension 15,SUSE Linux Enterprise High Availability Extension 15 SP7,17 June 2025,31 Jul 2031,31 Jul 2034
 SUSE Linux Enterprise High Availability Extension 16,SUSE Linux Enterprise High Availability Extension 16.0,4 Nov 2025,30 Nov 2027,30 Nov 2030
-SUSE Linux Enterprise High Availability Extension 16,SUSE Linux Enterprise High Availability Extension 16.1,Nov 2026,30 Nov 2028,30 Nov 2031
+SUSE Linux Enterprise High Availability Extension 16,SUSE Linux Enterprise High Availability Extension 16.1,10 Nov 2026,30 Nov 2028,30 Nov 2031
 SUSE Linux Enterprise High Availability Extension 16,SUSE Linux Enterprise High Availability Extension 16.2,Nov 2027,30 Nov 2028,30 Nov 2032
 SUSE Linux Enterprise High Availability Extension 16,SUSE Linux Enterprise High Availability Extension 16.3,Nov 2028,30 Nov 2029,30 Nov 2033
 SUSE Linux Enterprise High Availability Extension 16,SUSE Linux Enterprise High Availability Extension 16.4,Nov 2029,30 Nov 2030,30 Nov 2034
@@ -237,12 +239,18 @@ SUSE Linux Enterprise Server 15,SUSE Linux Enterprise Server 15 SP5,20 June 2023
 SUSE Linux Enterprise Server 15,SUSE Linux Enterprise Server 15 SP6,26 June 2024,31 Dec 2025,31 Dec 2028
 SUSE Linux Enterprise Server 15,SUSE Linux Enterprise Server 15 SP7,17 June 2025,31 Jul 2031,31 Jul 2034 / Dec 2037
 SUSE Linux Enterprise Server 16,SUSE Linux Enterprise Server 16.0,4 Nov 2025,30 Nov 2027,30 Nov 2030
-SUSE Linux Enterprise Server 16,SUSE Linux Enterprise Server 16.1,Nov 2026,30 Nov 2028,30 Nov 2031
+SUSE Linux Enterprise Server 16,SUSE Linux Enterprise Server 16.1,10 Nov 2026,30 Nov 2028,30 Nov 2031
 SUSE Linux Enterprise Server 16,SUSE Linux Enterprise Server 16.2,Nov 2027,30 Nov 2029,30 Nov 2032
 SUSE Linux Enterprise Server 16,SUSE Linux Enterprise Server 16.3,Nov 2028,30 Nov 2030,30 Nov 2033
 SUSE Linux Enterprise Server 16,SUSE Linux Enterprise Server 16.4,Nov 2029,30 Nov 2031,30 Nov 2034
 SUSE Linux Enterprise Server 16,SUSE Linux Enterprise Server 16.5,Nov 2030,30 Nov 2032,30 Nov 2035
 SUSE Linux Enterprise Server 16,SUSE Linux Enterprise Server 16.6,Nov 2031,30 Nov 2035,30 Nov 2038 / 30 Nov 2041
+SUSE Linux Enterprise Server for NVIDIA 16,SUSE Linux Enterprise Server for NVIDIA 16.1,10 Nov 2026,30 Nov 2028,
+SUSE Linux Enterprise Server for NVIDIA 16,SUSE Linux Enterprise Server for NVIDIA 16.2,Nov 2027,30 Nov 2029,
+SUSE Linux Enterprise Server for NVIDIA 16,SUSE Linux Enterprise Server for NVIDIA 16.3,Nov 2028,30 Nov 2030,
+SUSE Linux Enterprise Server for NVIDIA 16,SUSE Linux Enterprise Server for NVIDIA 16.4,Nov 2029,30 Nov 2031,
+SUSE Linux Enterprise Server for NVIDIA 16,SUSE Linux Enterprise Server for NVIDIA 16.5,Nov 2030,30 Nov 2032,
+SUSE Linux Enterprise Server for NVIDIA 16,SUSE Linux Enterprise Server for NVIDIA 16.6,Nov 2031,30 Nov 2033,
 SUSE Linux Enterprise Server for SAP applications 11,SUSE Linux Enterprise Server for SAP Applications 11,11 May 2010,31 Aug 2012,
 SUSE Linux Enterprise Server for SAP applications 11,SUSE Linux Enterprise Server for SAP Applications 11 SP1,04 Feb 2011,31 Dec 2013,
 SUSE Linux Enterprise Server for SAP applications 11,SUSE Linux Enterprise Server for SAP Applications 11 SP2,15 Jun 2012,30 Apr 2015,30 Apr 2017
@@ -263,7 +271,7 @@ SUSE Linux Enterprise Server for SAP applications 15,SUSE Linux Enterprise Serve
 SUSE Linux Enterprise Server for SAP applications 15,SUSE Linux Enterprise Server for SAP Applications 15 SP6,26 June 2024,31 Dec 2028,
 SUSE Linux Enterprise Server for SAP applications 15,SUSE Linux Enterprise Server for SAP Applications 15 SP7,17 June 2025,NA**,31 Jul 2034 / Dec 2037
 SUSE Linux Enterprise Server for SAP applications 16,SUSE Linux Enterprise Server for SAP applications 16.0,4 Nov 2025,30 Nov 2027,30 Nov 2030
-SUSE Linux Enterprise Server for SAP applications 16,SUSE Linux Enterprise Server for SAP applications 16.1,Nov 2026,30 Nov 2028,30 Nov 2031
+SUSE Linux Enterprise Server for SAP applications 16,SUSE Linux Enterprise Server for SAP applications 16.1,10 Nov 2026,30 Nov 2028,30 Nov 2031
 SUSE Linux Enterprise Server for SAP applications 16,SUSE Linux Enterprise Server for SAP applications 16.2,Nov 2027,30 Nov 2029,30 Nov 2032
 SUSE Linux Enterprise Server for SAP applications 16,SUSE Linux Enterprise Server for SAP applications 16.3,Nov 2028,30 Nov 2030,30 Nov 2033
 SUSE Linux Enterprise Server for SAP applications 16,SUSE Linux Enterprise Server for SAP applications 16.4,Nov 2029,30 Nov 2031,30 Nov 2034
@@ -284,7 +292,6 @@ SUSE Linux Enterprise Workstation Extension 15,SUSE Linux Enterprise Workstation
 SUSE Linux Enterprise Workstation Extension 15,SUSE Linux Enterprise Workstation Extension 15 SP6,26 Jun 2024,31 Dec 2025,
 SUSE Linux Enterprise Workstation Extension 15,SUSE Linux Enterprise Workstation Extension 15 SP7,17 Jun 2025,31 Jul 2028,
 SUSE Edge 3.7,3.7,23 Sep 2026,22 Mar 2027,22 Mar 2028 / 23 Mar 2028
-SUSE Edge 3.7,3.6.2,14 Oct 2026,27 Nov 2026,27 May 2028 / 28 May 2028
 SUSE Edge 3.7,3.6,27 May 2026,27 Nov 2026,28 May 2028 / 28 May 2028
 SUSE Edge 3.7,3.5,21 Jan 2026,21 Jul 2026,21 Jul 2027 / 22 Jul 2027
 SUSE Edge 3.7,3.4,24 Sep 2025,20 Mar 2026,20 Sep 2027 / 21 Sep 2027
@@ -293,7 +300,6 @@ SUSE Edge 3.7,3.2,20 Jan 2025,20 Jul 2025,20 Jan 2027 / 21 Jan 2027
 SUSE Edge 3.7,3.1,11 Oct 2024,11 Apr 2025,11 Oct 2026 / 12 Oct 2026
 SUSE Edge 3.7,3.0,26 Apr 2024,26 Oct 2024,26 Apr 2025 / 27 Apr 2025
 SUSE Telco Cloud 3.7,3.7,23 Sep 2026,22 Mar 2027,22 Mar 2028 / 23 Mar 2028
-SUSE Telco Cloud 3.7,3.6.2,14 Oct 2026,27 Nov 2026,27 May 2028 / 28 May 2028
 SUSE Telco Cloud 3.7,3.6,27 May 2026,27 Nov 2026,28 May 2028 / 28 May 2028
 SUSE Telco Cloud 3.7,3.5,21 Jan 2026,21 Jul 2026,21 Jul 2027 / 22 Jul 2027
 SUSE Telco Cloud 3.7,3.4,24 Sep 2025,20 Mar 2026,20 Sep 2027 / 21 Sep 2027
