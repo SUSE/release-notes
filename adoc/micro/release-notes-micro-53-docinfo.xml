@@ -1,12 +1,23 @@
-  <dm:docmanager xmlns:dm="urn:x-suse:ns:docmanager">
-   <dm:bugtracker>
-    <dm:url>https://bugzilla.suse.com/enter_bug.cgi</dm:url>
-    <dm:component>Release Notes</dm:component>
-    <dm:product>SUSE Linux Enterprise Micro</dm:product>
-    <dm:assignee>lukas.kucharczyk@suse.com</dm:assignee>
-   </dm:bugtracker>
-  </dm:docmanager>
-  <releaseinfo>@VERSION@</releaseinfo>
-  <productname>{productname}</productname>
-  <productnumber>{this-version}</productnumber>
-  <date><?dbtimestamp format="Y-m-d"?></date>
+<dm:docmanager xmlns:dm="urn:x-suse:ns:docmanager">
+ <dm:bugtracker>
+   <dm:url>https://bugzilla.suse.com/enter_bug.cgi</dm:url>
+   <dm:component>Release Notes</dm:component>
+   <dm:product>{productname} {this-version}</dm:product>
+   <dm:assignee>{maintainer}</dm:assignee>
+ </dm:bugtracker>
+</dm:docmanager>
+<productname>{productname}</productname>
+<productnumber>{this-version}</productnumber>
+<date>{revdate}</date>
+<revhistory xmlns:xlink="http://www.w3.org/1999/xlink">
+  <revision>
+    <date>2026-08-25</date>
+    <revdescription>
+     <itemizedlist>
+      <listitem>
+       <para>Added section <link xlink:href="index.html#jsc-PED-2918">Hyper-V packages are available for aarch64 architecture</link> (jsc#PED-2918)</para>
+      </listitem>
+     </itemizedlist>
+    </revdescription>
+  </revision>
+</revhistory>
