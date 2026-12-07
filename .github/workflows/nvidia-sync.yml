@@ -2,7 +2,7 @@ name: Sync NVIDIA Kernel Patches
 
 on:
   schedule:
-    - cron: '0 2 * * *'  # Runs nightly at 02:00 UTC
+    - cron: '0 2 * * 1-5'  # Runs nightly at 02:00 UTC
   workflow_dispatch:      # Allows manual trigger via GitHub Actions UI or gh CLI
 
 permissions:
