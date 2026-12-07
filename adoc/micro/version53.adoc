@@ -43,7 +43,7 @@ Installing {productname} with {autoyast} is described in {doc-url}/html/SLE-Micr
 [#v53-install-yomi]
 === Unattended installation with Yomi (technology preview)
 
-To learn how to install a system with Yomi, see the link:https://documentation.suse.com/external-tree/en-us/suma/4.1/suse-manager/salt/yomi.html[{suma} documentation, section Install using Yomi].
+To learn how to install a system with Yomi, see the link:https://documentation.suse.com/suma/4.3/en/suse-manager/specialized-guides/salt/salt-yomi.html[{suma} documentation, section Install using Yomi].
 Installation with Yomi is a technology preview.
 
 [#v53-deploy-image]
@@ -227,7 +227,7 @@ This message is harmless.
 
 When reloading `firewalld` via `firewall-cmd --reload`, all Podman-related rules go missing.
 For this reason, `firewalld` is not enabled by default during installation.
-For more information, see https://github.com/containers/podman/issues/5431.
+For more information, see https://github.com/podman-container-tools/podman/issues/5431.
 
 [#v53-issue-duplicate-ip-address]
 === Pre-built images report two IP addresses on first boot
