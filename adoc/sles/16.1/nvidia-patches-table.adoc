@@ -378,4 +378,5 @@
 | - | Submitted https://lore.kernel.org/all/20260814093625.1567353-1-anrao@nvidia.com/ | jsc#NVIDIA-67 | firmware: tegra: bpmp: Add MBWT sysfs interface
 | - | Submitted https://lore.kernel.org/all/20260814093625.1567353-1-anrao@nvidia.com/ | jsc#NVIDIA-67 | firmware: tegra: bpmp: Add MBWT BPMP helpers
 | - | Submitted https://lore.kernel.org/all/20260814093625.1567353-1-anrao@nvidia.com/ | jsc#NVIDIA-67 | firmware: tegra: bpmp: Add ACPI support
+| - | Never, not needed | bsc#1292339 | ACPI: CPPC: Reject commands to devices without IO region
 |===
