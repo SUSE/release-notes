@@ -364,7 +364,7 @@ Kernel hardening configurations accessible through the kernel command line have 
 To mitigate the risk of performance degradation, their default state is disabled wherever feasible.
 This establishes a baseline performance level while providing an option to activate enhanced security measures.
 
-A dedicated `tuned-profiles-security` package provides a `tuned-hardening` profile.
+A dedicated `tuned-profiles-security` package provides a `hardened` profile.
 This profile serves as a centralized mechanism to enable all kernel hardening features simultaneously, eliminating the need to manually configure each option.
 It also simplifies testing and benchmarking of the performance impact of these hardening measures.
 
