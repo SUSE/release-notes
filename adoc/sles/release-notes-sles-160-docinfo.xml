@@ -15,6 +15,16 @@
      <revdescription>
       <itemizedlist>
        <listitem>
+        <para>Updated kdump note in Changes affecting all architectures: removed the 16.1 fix statement and added a link to the kdump documentation (jsc#PED-12605)</para>
+       </listitem>
+      </itemizedlist>
+     </revdescription>
+    </revision>
+    <revision>
+     <date>2026-12-28</date>
+     <revdescription>
+      <itemizedlist>
+       <listitem>
         <para>Added section <link xlink:href="index.html#bsc-1296120">Postfix listens on all network interfaces by default</link> (bsc#1296120)</para>
        </listitem>
       </itemizedlist>
