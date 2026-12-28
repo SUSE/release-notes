@@ -188,7 +188,7 @@ See <<jsc-PED-6311>>.
 == Changes affecting all architectures
 
 // jsc#PED-12605
-* kdump is not enabled by default. This will be fixed in {productname} {next-version}.
+* kdump is not enabled by default. To use kdump, install and enable it. For instructions, see link:https://documentation.suse.com/sles/16.0/html/SLES-kdump-capturing-crash-dumps/[Capturing crash dumps with kdump].
 // jsc#PED-12797
 * RMT in {productname} 15 supports {this-version} clients.
 // jsc#PED-13138
