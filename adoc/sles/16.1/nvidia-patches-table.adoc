@@ -40,9 +40,11 @@
 | `b45a3777ceab` | v6.13-rc1 | bsc#1272627 jsc#NVIDIA-77 | iommu: Pass old domain to set_dev_pasid op
 | `12cd88a9116a` | v6.13-rc1 | jsc#PED-16989 | vfio/nvgrace-gpu: Add a new GH200 SKU to the devid table
 | `7937a1bf32e3` | v6.13-rc2 | jsc#PED-16989 git-fixes | iommufd: Fix typos in kernel-doc comments
+| `1f806218164d` | v6.13-rc3 | git-fixes | iommu/tegra241-cmdqv: do not use smp_processor_id in preemptible context
 | `09dfc8a5f2ce` | v6.13-rc7 | jsc#PED-16989 git-fixes | vfio/pci: Fallback huge faults for unaligned pfn
 | `43ca55f5555b` | v6.14-rc1 | jsc#PED-16989 | iommu/arm-smmu-v3: Introduce struct arm_smmu_event
 | `d814b70b9b90` | v6.14-rc1 | jsc#PED-16989 | iommu/arm-smmu-v3: Log better event records
+| `48e7b8e284e5` | v6.14-rc1 | git-fixes | iommu/arm-smmu-v3: Remove arm_smmu_domain_finalise() during attach
 | `fb3de9f9b085` | v6.14-rc1 | bsc#1272627 jsc#NVIDIA-77 | iommu: Prevent pasid attach if no ops->remove_dev_pasid
 | `1fbf73425f51` | v6.14-rc1 | bsc#1272627 jsc#NVIDIA-77 | iommu: Consolidate the ops->remove_dev_pasid usage into a helper
 | `d9df72c6acd6` | v6.14-rc1 | git-fixes | iommu: iommufd: fix WARNING in iommufd_device_unbind
@@ -52,8 +54,6 @@
 | `6a9eb2d125ba` | v6.14-rc1 | jsc#PED-16989 | vfio/nvgrace-gpu: Expose the blackwell device PF BAR1 to the VM
 | `d85f69d520e6` | v6.14-rc1 | jsc#PED-16989 | vfio/nvgrace-gpu: Check the HBM training and C2C link status
 | `2bb447540e71` | v6.14-rc1 | jsc#PED-16989 | vfio/nvgrace-gpu: Add GB200 SKU to the devid table
-| `5deb9c789ae4` | v6.15-rc1 | jsc#NVIDIA-79 | arch_topology: Support SMT control for OF based system
-| `eed4583bcf9a` | v6.15-rc1 | jsc#NVIDIA-79 | arm64: Kconfig: Enable HOTPLUG_SMT
 | `858c7bfcb35e` | v6.15-rc1 | jsc#NVIDIA-55 | arm64/boot: Enable EL2 requirements for FEAT_PMUv3p9
 | `4ba6d37ccca1` | v6.15-rc1 | jsc#NVIDIA-64 | cpufreq: Use str_enable_disable() helper
 | `dc47f23f1df6` | v6.15-rc1 | jsc#NVIDIA-64 | cpufreq: Always create freq-table related sysfs file
@@ -112,17 +112,23 @@
 | `41464a4628f3` | v6.15-rc1 | jsc#PED-16989 git-fixes | iommufd: Initialize the flags of vevent in iommufd_viommu_report_event()
 | `6fc85bbbeaea` | v6.15-rc1 | jsc#PED-16989 git-fixes | iommufd: Balance veventq->num_events inc/dec
 | `858c9c10c123` | v6.15-rc1 | jsc#PED-16989 git-fixes | iommufd: Fix iommu_vevent_header tables markup
+| `fb8a3eba9c81` | v6.15-rc2 | jsc#PED-16989 | KVM: arm64: Only read HPFAR_EL2 when value is architecturally valid
+| `1cf3e126f152` | v6.15-rc2 | jsc#PED-16989 | arm64: Convert HPFAR_EL2 to sysreg table
+| `26fbdf369227` | v6.15-rc2 | jsc#PED-16989 | KVM: arm64: Don't translate FAR if invalid/unsafe
 | `d9d3cede4167` | v6.15-rc2 | bsc#1272627 jsc#NVIDIA-77 | iommu/ipmmu-vmsa: Register in a sensible order
 | `c8ba3f8aff67` | v6.15-rc2 | bsc#1272627 jsc#NVIDIA-77 | PCI: Run quirk_huawei_pcie_sva() before arm_smmu_probe_device()
 | `45e00e367189` | v6.15-rc5 | jsc#PED-16989 git-fixes | iommu/arm-smmu-v3: Add missing S2FWB feature detection
+| `b00d24997a11` | v6.15-rc5 | git-fixes | iommu/arm-smmu-v3: Fix iommu_device_probe bug due to duplicated stream ids
 | `c1d9dac0db16` | v6.15-rc6 | jsc#PED-16989 git-fixes | vfio/pci: Align huge faults to order
 | `95deee37a123` | v6.15-rc6 | bsc#1272627 jsc#NVIDIA-77 | platform: Fix race condition during DMA configure at IOMMU probe time
 | `3a3ce10e7adc` | v6.16-rc1 | jsc#NVIDIA-64 git-fixes | ACPI: CPPC: Simplify PCC shared memory region handling
 | `c347f31ae27f` | v6.16-rc1 | jsc#NVIDIA-64 | cpufreq: Don't unnecessarily call set_boost()
 | `27241c8b63bd` | v6.16-rc1 | jsc#NVIDIA-64 | cpufreq: Introduce policy_set_boost()
 | `a0982afa0992` | v6.16-rc1 | jsc#NVIDIA-64 | cpufreq: drop redundant cpus_read_lock() from store_local_boost()
+| `be5a2d3f8f97` | v6.16-rc1 | git-fixes | iommu/arm-smmu-v3: Fix incorrect return in arm_smmu_attach_dev
 | `da33e87bd2bf` | v6.16-rc1 | bsc#1272627 jsc#NVIDIA-77 | iommu: Handle yet another race around registration
 | `152f33ee30ee` | v6.16-rc1 | bsc#1272627 jsc#NVIDIA-77 | bus: fsl_mc: Fix driver_managed_dma check
+| `f55ce5a6cd33` | v6.17-rc1 | jsc#PED-16989 | KVM: arm64: Expose new KVM cap for cacheable PFNMAP
 | `6e235a772199` | v6.17-rc1 | jsc#PED-16989 | iommufd: Drop unused ictx in struct iommufd_vdevice
 | `fc9c40e3a4fa` | v6.17-rc1 | jsc#PED-16989 | iommufd: Use enum iommu_viommu_type for type in struct iommufd_viommu
 | `62b62a55bd30` | v6.17-rc1 | jsc#PED-16989 | iommufd: Use enum iommu_veventq_type for type in struct iommufd_veventq
@@ -164,8 +170,11 @@
 | `81f81db6328b` | v6.17-rc1 | jsc#PED-16989 | iommu/tegra241-cmdqv: Do not statically map LVCMDQs
 | `4dc0d12474f9` | v6.17-rc1 | jsc#PED-16989 | iommu/tegra241-cmdqv: Add user-space use support
 | `32b2d3a57e26` | v6.17-rc1 | jsc#PED-16989 | iommu/tegra241-cmdqv: Add IOMMU_VEVENTQ_TYPE_TEGRA241_CMDQV support
+| `5510bd89da24` | v6.17-rc1 | git-fixes | iommufd: Do not allow _iommufd_object_alloc_ucmd if abort op is set
+| `601b1d0d9395` | v6.17-rc1 | git-fixes | iommu/tegra241-cmdqv: import IOMMUFD module namespace
 | `b42497e3c0e7` | v6.17-rc1 | jsc#PED-16989 git-fixes CVE-2025-38688 bsc#1249174 | iommufd: Prevent ALIGN() overflow
 | `78447d4545b2` | v6.17-rc1 | bsc#1272627 jsc#NVIDIA-77 | PCI: Fix driver_managed_dma check
+| `2e6053fea379` | v6.17-rc3 | jsc#PED-16989 git-fixes | mm/memory-failure: fix infinite UCE for VM_PFNMAP pfn
 | `72b6f7cd89ce` | v6.17-rc3 | bsc#1272627 jsc#NVIDIA-77 | iommu/virtio: Make instance lookup robust
 | `8fe8a092043f` | v6.17-rc3 | jsc#PED-16989 git-fixes | iommufd: viommu: free memory allocated by kvcalloc() using kvfree()
 | `7a425ec75d2b` | v6.17 | jsc#PED-16989 git-fixes | iommufd: Fix refcounting race during mmap
@@ -175,6 +184,7 @@
 | `16d39e2bf960` | v6.18-rc1 | jsc#NVIDIA-64 | cpufreq: Remove unused parameter in cppc_perf_from_fbctrs()
 | `c8dc2368b23e` | v6.18-rc1 | jsc#NVIDIA-64 | cpufreq: CPPC: Use scope-based cleanup helper
 | `97248d05b70e` | v6.18-rc1 | jsc#NVIDIA-64 | cpufreq: Drop redundant freq_table parameter
+| `ec818caebc08` | v6.18-rc1 | jsc#PED-16989 | mm/hmm: properly take MMIO path
 | `1d235d849425` | v6.18-rc1 | jsc#PED-16989 git-fixes | iommu/selftest: prevent use of uninitialized variable
 | `407aa63018d1` | v6.18-rc1 | jsc#PED-16989 | vfio/nvgrace-gpu: Add GB300 SKU to the devid table
 | `bee8a520eb84` | v6.18-rc1 | jsc#NVIDIA-73 | rhashtable: Use rcu_dereference_all and rcu_dereference_all_check
@@ -191,9 +201,12 @@
 | `7d055071d73b` | v6.19-rc1 | jsc#PED-16989 | vfio/nvgrace-gpu: split the code to wait for GPU ready
 | `dfe765499abf` | v6.19-rc1 | jsc#PED-16989 | vfio/nvgrace-gpu: Inform devmem unmapped after reset
 | `a23b10608d42` | v6.19-rc1 | jsc#PED-16989 | vfio/nvgrace-gpu: wait for the GPU mem to be ready
+| `81c45c62dc3e` | v6.19-rc1 | git-fixes | iommu/arm-smmu-v3-iommufd: Allow attaching nested domain for GBPA cases
 | `30d0a1291046` | v6.19-rc1 | jsc#PED-16989 | mm: change ghes code to allow poison of non-struct pfn
 | `2ec41967189c` | v6.19-rc1 | jsc#PED-16989 | mm: handle poisoning of pfn without struct pages
+| `ad9c62bd8946` | v6.19-rc1 | jsc#PED-16989 | KVM: arm64: VM exit to userspace to handle SEA
 | `e6dbcb7c0e7b` | v6.19-rc4 | jsc#PED-16989 git-fixes | mm: fixup pfnmap memory failure handling to use pgoff
+| `80f1a2c2332f` | v6.19-rc8 | git-fixes | iommu/tegra241-cmdqv: Reset VCMDQ in tegra241_vcmdq_hw_init_user()
 | `71fedc41c23b` | v7.0-rc1 | jsc#NVIDIA-73 | sched/fair: Switch to rcu_dereference_all()
 | `5ac66ed8417f` | v7.0-rc1 | linux-nvidia-6.18 | iommu/arm-smmu-v3: Remove IAS
 | `2781f2a930ab` | v7.0-rc1 | jsc#PED-16989 git-fixes | iommu/arm-smmu-v3: Add update_safe bits to fix STE update sequence
@@ -241,6 +254,8 @@
 | `702c1d56c717` | v7.1-rc1 | vera-baremetal.txt | PCI/CXL: Hide SBR from reset_methods if masked by CXL
 | `6fabce53f6b9` | v7.1-rc1 | jsc#PED-16989 git-fixes | iommu/arm-smmu-v3: Add a missing dma_wmb() for hitless STE update
 | `9dcef98dbee3` | v7.1-rc1 | jsc#PED-16989 git-fixes | iommu/tegra241-cmdqv: Update uAPI to clarify HYP_OWN requirement
+| `a82efb8747d1` | v7.1-rc1 | jsc#PED-16989 | iommu: Add device ATS supported capability
+| `a11661a58c06` | v7.1-rc1 | jsc#PED-16989 | iommufd: Report ATS not supported status via IOMMU_GET_HW_INFO
 | `d921f8d3b955` | v7.1-rc1 | jsc#NVIDIA-67 | firmware: tegra: bpmp: Rename Tegra239 to Tegra238
 | `83c18a324570` | v7.1-rc1 | jsc#NVIDIA-67 | soc/tegra: Update BPMP ABI header
 | `7147ec874ea0` | v7.1-rc1 | git-fixes | iommufd: vfio compatibility extension check for noiommu mode
@@ -292,13 +307,14 @@
 | `091ab6d70dc4` | v7.2-rc1 | git-fixes | iommufd: Avoid partial fault group delivery in iommufd_fault_fops_read()
 | `4d70986002f2` | v7.2-rc1 | git-fixes CVE-2026-64289 bsc#1274013 | iommufd: Set upper bounds on cache invalidation entry_num and entry_len
 | `e28bee5b4451` | v7.2-rc1 | jsc#PED-16989 git-fixes | iommu: Avoid copying the user array twice in the full-array copy helper
-| `f9a82544c717` | v7.2-rc3 | jsc#NVIDIA-79 CVE-2026-72016 bsc#1276529 | cpu/hotplug: Fix NULL kobject warning in cpuhp_smt_enable()
 | `ca0676ae2e1a` | v7.2-rc3 | linux-nvidia-6.18 | fs/resctrl: Free mon_data structures on rdt_get_tree() failure
 | `265d5d4032c5` | v7.2-rc4 | linux-nvidia-6.18 | soc/tegra: fuse: Fix spurious straps warning on SMCCC platforms
+| `b877075d0baa` | v7.2-rc5 | git-fixes | arm64: Correct value returned by ESR_ELx_FSC_ADDRSZ_nL()
 | `11055a46f398` | v7.2-rc6 | jsc#NVIDIA-64 git-fixes | ACPI: CPPC: Check all controls for fast switching
 | `47d4e945dff8` | v7.2-rc6 | jsc#NVIDIA-64 git-fixes | ACPI: CPPC: Skip writes to unsupported performance controls
 | `9be311cfbe61` | v7.2-rc6 | jsc#PED-16989 git-fixes | iommufd/viommu: Publish a vDEVICE only after vdevice_init() succeeds
 | `c3b8ee84a965` | v7.2-rc6 | jsc#PED-16989 git-fixes CVE-2026-74573 bsc#1275563 | iommu/arm-smmu-v3-iommufd: Require exactly one Stream ID for a vDEVICE
+| `98b87885de4b` | v7.2-rc6 | CVE-2026-74557 bsc#1275685 | scsi: libiscsi: Fix stale-data leak into the SCSI sense buffer
 | `df5a1d4a8cdf` | v7.3-rc1 | jsc#NVIDIA-64 git-fixes | ACPI: CPPC: Reject desired_perf reads on _CPC revision 4+
 | `d3576424e8fa` | v7.3-rc1 | jsc#NVIDIA-64 git-fixes | ACPI: CPPC: Skip desired_perf read in cppc_get_perf()
 | `334dd0ed87e4` | v7.3-rc1 | jsc#NVIDIA-64 git-fixes | ACPI: CPPC: Stop reading desired_perf in cppc_get_perf()
@@ -324,11 +340,14 @@
 | `968e29db97bb` | v7.4-rc1 | jsc#NVIDIA-64 git-fixes | ACPI: CPPC: Release PCC data after probe failures
 | `2221dc547b38` | v7.4-rc1 | jsc#NVIDIA-64 git-fixes | ACPI: CPPC: Reject unsafe cross-CPU SystemMemory RMW
 | `09d911c99663` | v7.4-rc1 | jsc#NVIDIA-64 git-fixes | ACPI: CPPC: Reject direct reads of write-only controls
-| `26564d25cd81` | Queued in subsystem maintainer repository | jsc#PED-16989 git-fixes | iommu/arm-smmu-v3-iommufd: Reject unsupported bits in invalidation commands
+| `26564d25cd81` | Queued in subsystem maintainer repository | jsc#PED-16989 git-fixes CVE-2026-143420 bsc#1295331 | iommu/arm-smmu-v3-iommufd: Reject unsupported bits in invalidation commands
 | `f6b3fd8f573e` | v7.4-rc1 | git-fixes | iommufd: Reject a zero-length dirty bitmap request
 | `9c48b994b66d` | v7.4-rc1 | jsc#PED-16989 git-fixes CVE-2026-99450 bsc#1291512 | vfio/nvgrace-gpu: Use a core-only open_device in fallback mode
 | `ab0dbf411ace` | v7.4-rc1 | jsc#PED-16989 git-fixes | iommu/arm-smmu-v3: Disable the impl before disabling the SMMU on shutdown
+| `2888520bdcbe` | v7.4-rc1 | git-fixes CVE-2026-139538 bsc#1294001 | iommu/arm-smmu-v3: Don't rb_erase() a never-inserted stream node
+| `3efdadae3a25` | v7.4-rc3 | git-fixes | Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for HCI data path
 | `52aedfca88cd` | v7.4-rc4 | jsc#NVIDIA-64 git-fixes | ACPI: CPPC: Drop compliance checks involving nominal performance
+| - | Submitted https://lore.kernel.org/linuxppc-dev/20261030084926.1068384-3-renzo@cs.unibo.it/ | jsc#PED-15113 git-fixes bsc#1289244 ltc#224436 | powerpc/syscall: Return the preset value of skipped syscalls
 | - | not yet, testing | Nvidia config | qcom: Kconfig: Allow disabling QCOM_SCM
 | - | submitted https://lore.kernel.org/linux-arm-kernel/20260611130429.295516-1-aneesh.kumar@kernel.org | jsc#NVIDIA-56 jsc#PED-15478 | firmware: smccc: Add an Arm SMCCC bus
 | - | submitted https://lore.kernel.org/linux-arm-kernel/20260611130429.295516-1-aneesh.kumar@kernel.org | jsc#NVIDIA-56 jsc#PED-15478 | firmware: hwrng: arm_smccc_trng: Register as an SMCCC device
@@ -378,5 +397,4 @@
 | - | Submitted https://lore.kernel.org/all/20260814093625.1567353-1-anrao@nvidia.com/ | jsc#NVIDIA-67 | firmware: tegra: bpmp: Add MBWT sysfs interface
 | - | Submitted https://lore.kernel.org/all/20260814093625.1567353-1-anrao@nvidia.com/ | jsc#NVIDIA-67 | firmware: tegra: bpmp: Add MBWT BPMP helpers
 | - | Submitted https://lore.kernel.org/all/20260814093625.1567353-1-anrao@nvidia.com/ | jsc#NVIDIA-67 | firmware: tegra: bpmp: Add ACPI support
-| - | Never, not needed | bsc#1292339 | ACPI: CPPC: Reject commands to devices without IO region
 |===
