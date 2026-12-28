@@ -202,6 +202,17 @@ See <<jsc-PED-6311>>.
 // jsc#PED-11656
 * We now provide a unified image that can be used to install either {slesa} or {slessapa}
 
+// bsc#1296120
+[#bsc-1296120]
+=== Postfix listens on all network interfaces by default
+
+In {productname} 15, the default Postfix configuration set `inet_interfaces` to `loopback-only`.
+Postfix then accepted connections only on the loopback interface.
+{productname} {this-version} delivers the upstream Postfix default.
+The default value of `inet_interfaces` is now `all`, and Postfix listens on all network interfaces.
+To accept connections only on the loopback interface, set `inet_interfaces = loopback-only` in `/etc/postfix/main.cf`.
+Then restart the `postfix` service.
+
 // bsc#1229095
 // bsc#1242938
 [#jsc-PED-17032]
