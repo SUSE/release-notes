@@ -254,6 +254,10 @@ That configuration caused file conflicts when systems installed multiple Python 
 The new `python3` wrapper packages require and point to the primary Python 3.13 interpreter packages.
 This separation prevents package conflicts and simplifies upgrades to future Python versions.
 
+SUSE packages use versioned binaries, for example `/usr/bin/python3.13`, instead of `/usr/bin/python3`.
+Only packages and scripts that need `/usr/bin/python3` must depend on the `python3-base` package.
+The `python3-base` package provides the symbolic link to the current primary Python interpreter.
+
 // jsc#PED-16583
 include::../shared.adoc[tags=jscped-16583,leveloffset=+2]
 
