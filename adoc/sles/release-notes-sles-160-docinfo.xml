@@ -11,6 +11,16 @@
 <date>{revdate}</date>
 <revhistory xml:id="revhistory" xmlns:xlink="http://www.w3.org/1999/xlink">
     <revision>
+     <date>2026-12-29</date>
+     <revdescription>
+      <itemizedlist>
+       <listitem>
+        <para>Updated section <link xlink:href="index.html#jsc-PED-16585">Dedicated <literal>python3</literal> wrapper packages replace virtual provides</link>: added guidance on versioned Python binaries and the <literal>python3-base</literal> package (jsc#PED-16584)</para>
+       </listitem>
+      </itemizedlist>
+     </revdescription>
+    </revision>
+    <revision>
      <date>2026-12-28</date>
      <revdescription>
       <itemizedlist>
