@@ -46,6 +46,29 @@ function check_enabled() {
   fi
 }
 
+# Fail early, before anything writes to OBS or GitLab.
+#   preflight news   -- also check the NEWS push key (and, with preflight_ssh=1
+#                       in uprn.conf, that GitLab accepts it)
+function preflight() {
+  local failed=0
+  if [[ -z "$($osc_command whois 2>/dev/null | cut -d: -f1)" ]]; then
+    echo "(meh) $osc_command has no valid credentials for its API ('$osc_command whois' failed)."
+    failed=1
+  fi
+  if [[ "$1" == 'news' && -n "$news_ssh_key" ]]; then
+    if [[ ! -r "$news_ssh_key" ]]; then
+      echo "(meh) news_ssh_key '$news_ssh_key' is missing or not readable."
+      failed=1
+    elif [[ "${preflight_ssh:-0}" -eq 1 ]] && \
+         ! ssh -T -i "$news_ssh_key" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=10 \
+           "${news_ssh_user:-gitlab}@${news_ssh_host:-gitlab.suse.de}" > /dev/null 2>&1; then
+      echo "(meh) GitLab ssh login failed (${news_ssh_user:-gitlab}@${news_ssh_host:-gitlab.suse.de}, key $news_ssh_key)."
+      failed=1
+    fi
+  fi
+  [[ $failed -eq 0 ]] || exit 1
+}
+
 if [[ $1 == '--help' ]] || [[ $1 == '-h' ]] || [[ $1 == 'help' ]]; then
   sed -rn '/#!/{n; p; :loop n; p; /^[ \t]*$/q; b loop}' $0 | sed -r 's/^# ?//'
   exit
@@ -90,6 +113,7 @@ if [[ $1 == 'co' ]]; then
     exit 1
   fi
   [[ " $* " == *' noninteractive '* ]] && co_batch=1
+  preflight news
   # Reuse an existing checkout: bco refuses to check out over it.
   obsuser="$($osc_command whois 2>/dev/null | cut -d: -f1)"
   copath="home:$obsuser:branches:$coproject/$copackage"
@@ -202,6 +226,8 @@ fi
 
 echo -e "  [PASS]\n\n"
 
+[[ "${do_news:-0}" -eq 1 ]] || preflight
+
 
 echo -e "Check that the following values are set correctly:\n"
 echo "  repo:                $(grep 'url' _service | sed -r -e 's/^[^>]+>([^<]+)<.+$/\1/i' -e 's/^.*\///')"
@@ -225,6 +251,7 @@ $osc_command service ra
 # written section as the .changes entry. The ssh push URL is derived from the
 # _service https URL; the checkout's remote is only used here, not by the build.
 #   config (uprn.conf): news_ssh_key, news_ssh_user (default gitlab), news_bug (default 'default')
+#                       preflight_ssh=1 (also test the GitLab ssh login), news_ssh_host (default gitlab.suse.de)
 srcrepo="$PWD/$(grep 'url' _service | sed -r -e 's/^[^>]+>([^<]+)<.+$/\1/i' -e 's/^.*\///' -e 's/\.git$//')"
 if [[ "${do_news:-0}" -eq 1 && -d "$srcrepo/.git" ]]; then
   echo "Updating NEWS in the checkout $srcrepo (branch $corev) ..."
