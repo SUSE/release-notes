@@ -46,6 +46,55 @@ function check_enabled() {
   fi
 }
 
+# Validate the newest .changes entry before it is committed.
+#   check_changes_entry <prefill file> <package version>
+# Returns 1 and prints the problems if the header is malformed, the first item
+# does not carry the package version, or the number of items differs from the
+# NEWS-derived prefill (one top-level "- " line per item).
+function check_changes_entry() {
+  local prefill="$1" ver="$2" problems=() changes entry header first want got
+  changes="$(ls *.changes 2>/dev/null | head -1)"
+  [[ -n "$changes" ]] || { echo "(meh) No .changes file found."; return 1; }
+  entry="$(awk '/^-{20,}$/{n++; next} n==1{print} n==2{exit}' "$changes")"
+  header="$(sed -n 1p <<< "$entry")"
+  if ! grep -qP '^[A-Z][a-z]{2} [A-Z][a-z]{2} [ 0-9]{1,2} [0-9:]{8} [A-Z]+ [0-9]{4} - .+ <[^>]+@[^>]+>$' <<< "$header"; then
+    problems+=("malformed header line: '$header'")
+  fi
+  first="$(grep -m1 '^- ' <<< "$entry")"
+  if [[ -n "$ver" && "$first" != *"$ver"* ]]; then
+    problems+=("first item '$first' does not mention the package version $ver")
+  fi
+  want="$(grep -c '^- ' "$prefill")"
+  got="$(grep -c '^- ' <<< "$entry")"
+  if [[ "$want" -ne "$got" ]]; then
+    problems+=("entry has $got items, the NEWS section has $want")
+  fi
+  if [[ ${#problems[@]} -gt 0 ]]; then
+    echo "(meh) The new $changes entry looks wrong:"
+    printf '  - %s\n' "${problems[@]}"
+    return 1
+  fi
+}
+
+# Check what a created request actually contains.
+#   check_request <request id>
+# Allowed content: the .changes and .spec files, plus the swap of the release
+# notes tarball. Anything else (extra, added or deleted files) is reported.
+function check_request() {
+  local id="$1" diff odd
+  diff="$($osc_command rq show -d "$id" 2>/dev/null)" || { echo "(meh) Could not read request $id."; return 1; }
+  [[ -n "$diff" ]] || { echo "(meh) Request $id has no diff."; return 1; }
+  odd="$(grep -P '^\+{6} ' <<< "$diff" | grep -vP '^\+{6} \S+\.tar\.\w+ -> \S+\.tar\.\w+$')"
+  grep -q '^changes files:' <<< "$diff" || odd+=$'\n(no .changes change)'
+  if [[ -n "${odd//[[:space:]]/}" ]]; then
+    echo "(meh) Request $id contains unexpected changes:"
+    sed '/^$/d; s/^/  /' <<< "$odd"
+    echo "  Supersede it with: $osc_command sr -s $id"
+    return 1
+  fi
+  echo "(hey) Request $id OK: .changes, .spec and the tarball swap only."
+}
+
 # Fail early, before anything writes to OBS or GitLab.
 #   preflight news   -- also check the NEWS push key (and, with preflight_ssh=1
 #                       in uprn.conf, that GitLab accepts it)
@@ -336,6 +385,13 @@ fi
 if [[ -s "$vc_prefill" ]]; then
   $osc_command vc -F "$vc_prefill"
   [[ $noninteractivebuild -eq 0 ]] && $osc_command vc -e
+  if ! check_changes_entry "$vc_prefill" "$pkgver"; then
+    if [[ $noninteractivebuild -eq 1 ]]; then
+      echo "Run '$osc_command revert .' here, fix NEWS or the entry, then rerun uprn."
+      exit 1
+    fi
+    echo "(aem) Fix the entry with '$osc_command vc -e' before you submit."
+  fi
 elif [[ $noninteractivebuild -eq 1 ]]; then
   echo "(meh) No changelog entry to add. Run 'osc vc' by hand."
   exit 1
@@ -404,6 +460,10 @@ if [[ -n "$reqid" ]] && [[ -n "$package_updates_dir" ]]; then
 elif [[ -z "$reqid" ]]; then
   echo -e "\n(aem) Could not capture a request id from 'osc sr' — record it manually." >&2
   exit 1
+fi
+
+if [[ -n "$reqid" ]] && ! check_request "$reqid"; then
+  [[ $noninteractivebuild -eq 1 ]] && exit 1
 fi
 
 # - According to the man page, `osc priorize -m 'Explanatory message'` is supported but I can't use it, so don't suggest it.
