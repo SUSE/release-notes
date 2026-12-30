@@ -108,6 +108,22 @@ date=$(date --date='today' +%Y%m%d)
 lastupdatehash="$(git log --pretty='%H' -1 NEWS)"
 lastupdatedate="$(git log --pretty='%ci' -1 NEWS | sed -r 's/^([0-9]+)-([0-9]+)-([0-9]+).*/\1\2\3/')"
 
+# The diff below starts at the last commit that touched NEWS. If that is a
+# content commit instead of an upnews commit, every change before it is
+# missing from the entry (and its own NEWS edit may be duplicated).
+if [[ $changesonly -eq 0 ]] && [[ -n "$lastupdatehash" ]]; then
+  lastupdatesubject="$(git log --pretty='%s' -1 "$lastupdatehash")"
+  if [[ "$lastupdatesubject" != 'Update NEWS for '* ]]; then
+    newsmsg="The last commit that touched NEWS is not an upnews commit:\n\
+  $(git log --pretty='%h %s' -1 "$lastupdatehash")\n\
+Changes before it are missing from this entry. Fix NEWS by hand."
+    if [[ $noninteractivebuild -eq 1 ]] || [[ $commitonly -eq 1 ]]; then
+      brexit "$newsmsg"
+    fi
+    warn "$newsmsg"
+  fi
+fi
+
 
 tempdir=$(mktemp -d /tmp/upnews-XXXXXXXX)
 mkdir -p $tempdir/xml
