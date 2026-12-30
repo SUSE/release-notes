@@ -247,6 +247,9 @@ if [[ "${do_news:-0}" -eq 1 && -d "$srcrepo/.git" ]]; then
     # Rebuild the tarball now that NEWS is upstream.
     rm *.tar* 2> /dev/null
     $osc_command service ra
+  elif [[ $noninteractivebuild -eq 1 ]]; then
+    echo "(meh) NEWS update did not complete. Fix the source git, then rerun uprn."
+    exit 1
   else
     echo "(aem) NEWS update did not complete; continuing without it."
   fi
