@@ -291,7 +291,20 @@ vc_prefill="$(mktemp)"
 if [[ -n "$co_changelog" && -s "$co_changelog" ]]; then
   cp "$co_changelog" "$vc_prefill"
 elif [[ -d "$srcrepo/.git" ]]; then
-  ( cd "$srcrepo" && "$mydir/upnews" default changesonly "$pkgver" ) > "$vc_prefill" 2>/dev/null
+  if [[ -n "$pkgver" ]] && head -1 "$srcrepo/NEWS" 2>/dev/null | grep -qF "$pkgver"; then
+    # NEWS already has the section for this version (pushed earlier): reuse it.
+    # Computing it again would only find "no changes".
+    awk 'NR==1{print "- " $0; next} /^[[:space:]]*$/{exit} {print}' "$srcrepo/NEWS" > "$vc_prefill"
+  else
+    ( cd "$srcrepo" && "$mydir/upnews" default changesonly "$pkgver" ) > "$vc_prefill" 2>/dev/null
+  fi
+fi
+# Never submit an entry that says nothing changed or carries upnews warnings.
+if [[ $noninteractivebuild -eq 1 ]] && grep -qE 'no changes found|^!!! WARNING' "$vc_prefill"; then
+  echo "(meh) The changelog entry is empty or has warnings:"
+  sed 's/^/  /' "$vc_prefill"
+  echo "Fix NEWS in the source git, then rerun uprn."
+  exit 1
 fi
 if [[ -s "$vc_prefill" ]]; then
   $osc_command vc -F "$vc_prefill"
